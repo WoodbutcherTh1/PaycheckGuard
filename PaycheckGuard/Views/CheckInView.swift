@@ -71,6 +71,8 @@ struct CheckInView: View {
                 .padding(.horizontal, 16)
                 .padding(.top, 8)
                 .padding(.bottom, 24)
+                .contentShape(Rectangle())
+                .onTapGesture { focusedField = nil }
             }
             .scrollDismissesKeyboard(.interactively)
             .background(Theme.background.ignoresSafeArea())
@@ -78,6 +80,14 @@ struct CheckInView: View {
             .navigationTitle(model.t("tab.checkin"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    NavigationLink {
+                        ExpenseHistoryView()
+                    } label: {
+                        Label(model.t("history.title"), systemImage: "list.bullet.rectangle")
+                    }
+                    .accessibilityLabel(model.t("history.title"))
+                }
                 KeyboardDoneToolbar(title: model.t("common.done")) {
                     focusedField = nil
                 }
@@ -167,7 +177,8 @@ struct CheckInView: View {
                 currencySymbol: model.currencySymbol,
                 focus: $focusedField,
                 field: .amount,
-                prompt: model.t("checkin.amount.placeholder")
+                prompt: model.t("checkin.amount.placeholder"),
+                onSubmit: { focusedField = nil }
             )
 
             if amount > 0 {
@@ -255,6 +266,8 @@ struct CheckInView: View {
             TextField(model.t("checkin.note.placeholder"), text: $note, axis: .vertical)
                 .lineLimit(1...3)
                 .focused($focusedField, equals: .note)
+                .submitLabel(.done)
+                .onSubmit { focusedField = nil }
                 .padding(.horizontal, 12)
                 .padding(.vertical, 10)
                 .background(

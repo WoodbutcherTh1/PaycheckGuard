@@ -33,7 +33,8 @@ final class AppViewModel: ObservableObject {
     private let leakDetector: LeakDetector
     private let backupExporter: BackupExporter
     private let bridge: SharedIncomeBridge
-    private let calendar: Calendar
+    let hoursBridge: HoursTrackerBridge
+    let calendar: Calendar
     private let now: () -> Date
 
     private var localizer: Localizer
@@ -44,6 +45,7 @@ final class AppViewModel: ObservableObject {
         leakDetector: LeakDetector = LeakDetector(),
         backupExporter: BackupExporter = BackupExporter(),
         bridge: SharedIncomeBridge = SharedIncomeBridge(),
+        hoursBridge: HoursTrackerBridge = HoursTrackerBridge(),
         calendar: Calendar = .current,
         now: @escaping () -> Date = { Date() }
     ) {
@@ -52,6 +54,7 @@ final class AppViewModel: ObservableObject {
         self.leakDetector = leakDetector
         self.backupExporter = backupExporter
         self.bridge = bridge
+        self.hoursBridge = hoursBridge
         self.calendar = calendar
         self.now = now
         self.state = AppState.makeDefault(now: now())
@@ -97,6 +100,19 @@ final class AppViewModel: ObservableObject {
         engine.snapshot(for: budgetInputs)
     }
 
+    /// Monthly series for the trend screen, ending with the current month.
+    func spendingTrend(months: Int) -> [MonthlySpendPoint] {
+        SpendingTrendBuilder.points(
+            months: months,
+            referenceDate: currentDate,
+            calendar: calendar,
+            entries: state.entries,
+            settings: state.settings,
+            bills: state.bills,
+            engine: engine
+        )
+    }
+
     var alerts: [LeakAlert] {
         let inputs = LeakDetectorInput(
             bills: state.bills,
@@ -130,6 +146,11 @@ final class AppViewModel: ObservableObject {
             .rounded()
     }
 
+    /// Biggest non-savings category this month, for the Summary highlight.
+    var topCategoryThisMonth: CategoryBreakdown? {
+        snapshot.breakdown.first { $0.category != .savingsGoal }
+    }
+
     var daysInMonth: Int {
         calendar.range(of: .day, in: .month, for: currentDate)?.count ?? 30
     }
@@ -143,6 +164,8 @@ final class AppViewModel: ObservableObject {
     }
 
     var isBridgeAvailable: Bool { bridge.isAvailable }
+
+    var isHoursBridgeAvailable: Bool { hoursBridge.isAvailable }
 
     private var budgetInputs: BudgetInputs {
         BudgetInputs(

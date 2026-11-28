@@ -45,23 +45,31 @@ struct AppSettings: Codable, Equatable {
 
 /// The single persisted document: settings, expenses, and recurring bills.
 struct AppState: Codable, Equatable {
-    static let currentSchemaVersion = 1
+    static let currentSchemaVersion = 2
 
     var schemaVersion: Int
     var settings: AppSettings
     var entries: [ExpenseEntry]
     var bills: [RecurringBill]
+    /// Sessions imported from HoursTracker, kept so pay-period income and
+    /// fallback earnings survive relaunches.
+    var shifts: [ImportedShift]
+    var hoursSettings: HoursTrackerSettings
 
     init(
         schemaVersion: Int = AppState.currentSchemaVersion,
         settings: AppSettings = AppSettings(),
         entries: [ExpenseEntry] = [],
-        bills: [RecurringBill] = []
+        bills: [RecurringBill] = [],
+        shifts: [ImportedShift] = [],
+        hoursSettings: HoursTrackerSettings = HoursTrackerSettings()
     ) {
         self.schemaVersion = schemaVersion
         self.settings = settings
         self.entries = entries
         self.bills = bills
+        self.shifts = shifts
+        self.hoursSettings = hoursSettings
     }
 
     /// Fresh install: seed the seven household bill slots so the app opens with
@@ -82,6 +90,9 @@ struct AppState: Codable, Equatable {
         settings = try container.decodeIfPresent(AppSettings.self, forKey: .settings) ?? AppSettings()
         entries = try container.decodeIfPresent([ExpenseEntry].self, forKey: .entries) ?? []
         bills = try container.decodeIfPresent([RecurringBill].self, forKey: .bills) ?? []
+        shifts = try container.decodeIfPresent([ImportedShift].self, forKey: .shifts) ?? []
+        hoursSettings = try container.decodeIfPresent(HoursTrackerSettings.self, forKey: .hoursSettings)
+            ?? HoursTrackerSettings()
     }
 
     /// Adds any missing preset bill slots without touching existing amounts.

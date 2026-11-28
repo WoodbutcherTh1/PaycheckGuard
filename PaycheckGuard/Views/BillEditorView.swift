@@ -41,6 +41,8 @@ struct BillEditorView: View {
                 .padding(.horizontal, 16)
                 .padding(.top, 12)
                 .padding(.bottom, 24)
+                .contentShape(Rectangle())
+                .onTapGesture { focusedField = nil }
             }
             .scrollDismissesKeyboard(.interactively)
             .background(Theme.background.ignoresSafeArea())
@@ -76,7 +78,8 @@ struct BillEditorView: View {
                 currencySymbol: model.currencySymbol,
                 focus: $focusedField,
                 field: .amount,
-                prompt: model.t("bills.amount.placeholder")
+                prompt: model.t("bills.amount.placeholder"),
+                onSubmit: { focusedField = nil }
             )
 
             if hasInvalidAmount {

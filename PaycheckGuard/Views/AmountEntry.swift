@@ -68,6 +68,7 @@ struct AmountEntry<Field: Hashable>: View {
     let focus: FocusState<Field?>.Binding
     let field: Field
     var prompt: String = "0"
+    var onSubmit: () -> Void = {}
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -89,6 +90,8 @@ struct AmountEntry<Field: Hashable>: View {
                     .textFieldStyle(.plain)
                     .multilineTextAlignment(.leading)
                     .focused(focus, equals: field)
+                    .submitLabel(.done)
+                    .onSubmit(onSubmit)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .accessibilityLabel(title)
             }

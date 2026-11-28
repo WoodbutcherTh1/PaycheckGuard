@@ -1,3 +1,4 @@
+import Foundation
 import SwiftUI
 import UniformTypeIdentifiers
 
@@ -15,6 +16,10 @@ struct SettingsView: View {
     @State private var savingsText = ""
     @State private var exportDocument: BackupDocument?
     @State private var isExporting = false
+    @State private var isImportingHours = false
+    @State private var importSummary: HoursTrackerImportSummary?
+    @State private var replacesShifts = false
+    @State private var showReplaceConfirm = false
     @FocusState private var focusedField: Field?
 
     var body: some View {
@@ -23,13 +28,15 @@ struct SettingsView: View {
                 languageSection
                 currencySection
                 moneySection
-                importSection
+                hoursSection
+                incomeImportSection
                 backupSection
                 privacySection
             }
             .scrollContentBackground(.hidden)
             .background(Theme.background.ignoresSafeArea())
             .scrollDismissesKeyboard(.interactively)
+            .listSectionSpacing(18)
             .listRowSeparatorTint(Theme.stroke)
             .navigationTitle(model.t("tab.settings"))
             .toolbar {
@@ -37,9 +44,36 @@ struct SettingsView: View {
                     focusedField = nil
                 }
             }
+            // Tapping anywhere that is not an interactive control drops the
+            // keyboard; buttons and pickers still receive their own taps.
+            .onTapGesture { focusedField = nil }
             .onAppear(perform: syncDrafts)
             .onChange(of: model.state.settings) { _, _ in
                 syncDrafts()
+            }
+            .fileImporter(
+                isPresented: $isImportingHours,
+                allowedContentTypes: [.json]
+            ) { result in
+                handleImport(result)
+            }
+            .alert(
+                model.t("hours.replace.confirm.title"),
+                isPresented: $showReplaceConfirm,
+                presenting: replacesShifts
+            ) { _ in
+                Button(model.t("hours.replace.confirm.ok"), role: .destructive) {
+                    replacesShifts = false
+                    importSummary = model.importHoursTrackerFromBridge(replace: true)
+                }
+            } message: { isPresented in
+                if isPresented {
+                    return Text(model.t("hours.replace.confirm.body"))
+                }
+                return Text("").accessibilityHidden(true)
+            })
+            .sheet(item: $importSummary) { summary in
+                HoursImportSummaryView(summary: summary)
             }
             .fileExporter(
                 isPresented: $isExporting,
@@ -56,29 +90,36 @@ struct SettingsView: View {
 
     private var languageSection: some View {
         Section {
-            Picker(model.t("settings.language.title"), selection: languageBinding) {
+            pickerRow(
+                title: model.t("settings.language.title"),
+                systemImage: "globe",
+                selection: languageBinding
+            ) {
                 Text(model.t("settings.language.system")).tag(nil as String?)
                 ForEach(Localizer.supportedLanguages, id: \.self) { code in
                     Text(Localizer.nativeNames[code] ?? code).tag(Optional(code))
                 }
             }
-        } header: {
-            sectionHeader(model.t("settings.language.title"), systemImage: "globe")
+        } footer: {
+            Text(model.t("settings.language.hint"))
+                .font(.caption)
         }
         .listRowBackground(Theme.surface)
     }
 
     private var currencySection: some View {
         Section {
-            Picker(model.t("settings.currency.title"), selection: currencyBinding) {
+            pickerRow(
+                title: model.t("settings.currency.title"),
+                systemImage: "banknote",
+                selection: currencyBinding
+            ) {
                 Text(model.t("settings.currency.device", model.deviceCurrencyCode))
                     .tag(nil as String?)
                 ForEach(model.currencyOptions, id: \.self) { code in
                     Text(code + " — " + currencyName(code)).tag(Optional(code))
                 }
             }
-        } header: {
-            sectionHeader(model.t("settings.currency.title"), systemImage: "banknote")
         } footer: {
             Text(model.t("settings.currency.hint"))
                 .font(.caption)
@@ -110,7 +151,64 @@ struct SettingsView: View {
         .listRowBackground(Theme.surface)
     }
 
-    private var importSection: some View {
+    private var hoursSection: some View {
+        Section {
+            Text(model.t("hours.body"))
+                .font(.callout)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+
+            Button {
+                isImportingHours = true
+            } label: {
+                Label(model.t("hours.import"), systemImage: "doc.badge.arrow.up")
+                    .frame(minHeight: Theme.minimumTouchTarget)
+            }
+
+            if model.isHoursBridgeAvailable {
+                Button {
+                    importSummary = model.importHoursTrackerFromBridge(replace: replacesShifts)
+                } label: {
+                    Label(model.t("hours.import.bridge"), systemImage: "arrow.triangle.2.circlepath")
+                        .frame(minHeight: Theme.minimumTouchTarget)
+                }
+            }
+
+            Toggle(model.t("hours.replace"), isOn: $replacesShifts)
+                .tint(Theme.accent)
+                .frame(minHeight: Theme.minimumTouchTarget)
+
+            Text(model.t("hours.replace.hint"))
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+
+            if model.hasImportedShifts && replacesShifts {
+                HStack {
+                    Label(
+                        model.t("hours.count", model.state.shifts.count),
+                        systemImage: "clock.arrow.circlepath"
+                    )
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    Spacer(minLength: 8)
+                    VStack(alignment: .trailing, spacing: 1) {
+                        Text(model.money(model.currentPeriodEarnings))
+                            .font(.caption.weight(.semibold))
+                            .monospacedDigit()
+                        Text(model.t("hours.currentPeriod"))
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+            }
+        } header: {
+            sectionHeader(model.t("hours.title"), systemImage: "clock.badge.checkmark")
+        }
+        .listRowBackground(Theme.surface)
+    }
+
+    private var incomeImportSection: some View {
         Section {
             Text(model.t("settings.import.body"))
                 .font(.callout)
@@ -186,6 +284,33 @@ struct SettingsView: View {
             .foregroundStyle(.secondary)
     }
 
+    /// Title on the leading edge, compact menu picker on the trailing edge.
+    /// Keeping both in one stable row prevents the label and value from
+    /// drifting apart when a translation wraps or the layout mirrors.
+    private func pickerRow<Content: View>(
+        title: String,
+        systemImage: String,
+        selection: Binding<String?>,
+        @ViewBuilder content: () -> Content
+    ) -> some View {
+        HStack(spacing: 12) {
+            Label(title, systemImage: systemImage)
+                .fixedSize(horizontal: false, vertical: true)
+
+            Spacer(minLength: 8)
+
+            Picker(title, selection: selection) {
+                content()
+            }
+            .pickerStyle(.menu)
+            .labelsHidden()
+            .tint(Theme.accent)
+            .multilineTextAlignment(.trailing)
+            .accessibilityLabel(title)
+        }
+        .frame(minHeight: Theme.minimumTouchTarget)
+    }
+
     private func moneyRow(
         _ title: String,
         text: Binding<String>,
@@ -209,6 +334,8 @@ struct SettingsView: View {
                     .multilineTextAlignment(.trailing)
                     .monospacedDigit()
                     .focused($focusedField, equals: field)
+                    .submitLabel(.done)
+                    .onSubmit { focusedField = nil }
                     .frame(maxWidth: 150)
                     .accessibilityLabel(title)
                     .onChange(of: text.wrappedValue) { _, newValue in
@@ -258,6 +385,39 @@ struct SettingsView: View {
     private func currencyName(_ code: String) -> String {
         model.locale.localizedString(forCurrencyCode: code) ?? code
     }
+
+    // MARK: - Import
+
+    private func handleImport(_ result: Result<URL, Error>) {
+        switch result {
+        case let .success(url):
+            // Files come from the document picker, so access may be scoped to
+            // the picker session. Harmless when the URL is already local.
+            let scoped = url.startAccessingSecurityScopedResource()
+            defer {
+                if scoped {
+                    url.stopAccessingSecurityScopedResource()
+                }
+            }
+            do {
+                let data = try Data(contentsOf: url)
+                importSummary = model.importHoursTracker(data: data, replace: replacesShifts)
+            } catch {
+                model.notice = AppViewModel.Notice(
+                    kind: .error,
+                    message: model.t("error.hours.readFailed")
+                )
+            }
+        case let .failure(error):
+            guard (error as NSError).code != NSUserCancelledError else { return }
+            model.notice = AppViewModel.Notice(
+                kind: .error,
+                message: model.t("error.hours.readFailed")
+            )
+        }
+    }
+
+    // MARK: - Drafts
 
     /// Refills the drafts from the model without clobbering the field the user
     /// is currently typing in.

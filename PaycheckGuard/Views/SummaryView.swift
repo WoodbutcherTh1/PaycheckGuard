@@ -16,6 +16,13 @@ struct SummaryView: View {
                         incomePromptCard
                     }
                     overviewCard
+                    if model.hasImportedShifts {
+                        hoursCard
+                    }
+                    if let topCategory = model.topCategoryThisMonth {
+                        topCategoryCard(topCategory)
+                    }
+                    trendCard
                     ratiosCard
                     breakdownCard
                     if !model.alerts.isEmpty {
@@ -164,6 +171,167 @@ struct SummaryView: View {
 
     private var rowDivider: some View {
         Divider().overlay(Theme.stroke)
+    }
+
+    // MARK: - HoursTracker pay period
+
+    /// The active pay period's imported earnings, with an explicit opt-in to
+    /// use them as monthly income. Manual income stays editable in Settings.
+    private var hoursCard: some View {
+        let period = model.activePayPeriod
+        let estimated = model.currentPeriodEstimatedNet
+
+        return VStack(alignment: .leading, spacing: 12) {
+            CardHeader(
+                title: model.t("summary.hours.title"),
+                caption: payPeriodRange(period),
+                systemImage: "clock.badge.checkmark"
+            )
+
+            if model.currentPeriodShiftCount > 0 {
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    Text(model.money(model.currentPeriodEarnings))
+                        .font(.title3.weight(.bold))
+                        .monospacedDigit()
+
+                    Spacer(minLength: 6)
+
+                    Text(
+                        model.t(
+                            "summary.hours.shifts",
+                            model.currentPeriodShiftCount,
+                            model.workHoursText(model.currentPeriodHours)
+                        )
+                    )
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                }
+
+                if estimated > 0 {
+                    Text(model.t("summary.hours.estimated", model.money(estimated)))
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(Theme.warning)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+
+                if model.isIncomeSyncedToPayPeriod {
+                    Label(model.t("summary.hours.synced"), systemImage: "checkmark.circle.fill")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(Theme.positive)
+                        .frame(minHeight: Theme.minimumTouchTarget)
+                } else {
+                    Button {
+                        model.syncHoursIncome()
+                    } label: {
+                        Label(model.t("summary.hours.sync"), systemImage: "arrow.down.circle")
+                            .font(.subheadline.weight(.semibold))
+                            .frame(maxWidth: .infinity, minHeight: Theme.minimumTouchTarget)
+                            .background(
+                                Theme.accent.opacity(0.14),
+                                in: RoundedRectangle(
+                                    cornerRadius: Theme.compactRadius,
+                                    style: .continuous
+                                )
+                            )
+                    }
+                    .buttonStyle(PressableButtonStyle())
+                    .foregroundStyle(Theme.accent)
+                    .accessibilityHint(model.t("summary.hours.sync.hint"))
+                }
+            } else {
+                Text(model.t("summary.hours.empty"))
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .cardSurface()
+    }
+
+    private func payPeriodRange(_ period: DateInterval) -> String {
+        let style = Date.FormatStyle(date: .abbreviated, time: .omitted).locale(model.locale)
+        let lastDay = period.end.addingTimeInterval(-1)
+        return model.t(
+            "summary.hours.range",
+            period.start.formatted(style),
+            lastDay.formatted(style)
+        )
+    }
+
+    private func hoursText(_ hours: Money) -> String {
+        hours.formatted(.number.precision(.fractionLength(0...1)))
+    }
+
+    // MARK: - Top category
+
+    private func topCategoryCard(_ top: CategoryBreakdown) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            CardHeader(title: model.t("summary.topCategory.title"), systemImage: "crown.fill")
+
+            HStack(spacing: 12) {
+                Image(systemName: top.category.symbolName)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(bucketTint(top.category.bucket))
+                    .frame(width: 38, height: 38)
+                    .background(bucketTint(top.category.bucket).opacity(0.14), in: Circle())
+                    .accessibilityHidden(true)
+
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(model.categoryName(top.category))
+                        .font(.headline)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text(model.money(top.amount))
+                        .font(.callout.weight(.semibold))
+                        .monospacedDigit()
+                }
+
+                Spacer(minLength: 8)
+
+                if let hours = top.workHours, let text = model.workHoursText(hours) {
+                    Text(text)
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.trailing)
+                }
+            }
+        }
+        .cardSurface()
+    }
+
+    // MARK: - Trend entry point
+
+    private var trendCard: some View {
+        NavigationLink {
+            SpendingTrendView()
+        } label: {
+            HStack(spacing: 14) {
+                Image(systemName: "chart.bar.xaxis")
+                    .font(.title3.weight(.semibold))
+                    .foregroundStyle(Theme.accent)
+                    .frame(width: 42, height: 42)
+                    .background(Theme.accent.opacity(0.14), in: Circle())
+                    .accessibilityHidden(true)
+
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(model.t("trend.title"))
+                        .font(.subheadline.weight(.semibold))
+                    Text(model.t("trend.subtitle"))
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+
+                Spacer(minLength: 8)
+
+                Image(systemName: "chevron.forward")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+                    .accessibilityHidden(true)
+            }
+            .foregroundStyle(Color.primary)
+            .cardSurface(padding: 16)
+        }
+        .buttonStyle(PressableButtonStyle())
     }
 
     // MARK: - Ratios
