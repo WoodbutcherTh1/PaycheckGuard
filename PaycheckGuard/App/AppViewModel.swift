@@ -22,8 +22,11 @@ final class AppViewModel: ObservableObject {
         .fuelCommute, .coffeeDrinks, .groceries, .eatingOut, .electricity, .water
     ]
 
-    @Published private(set) var state: AppState
+    @Published var state: AppState
     @Published var notice: Notice?
+    /// The last entry that was added, updated, or deleted, so a mis-tap can be
+    /// reversed straight from the confirmation banner.
+    @Published var undoEntry: ExpenseEntry?
 
     private let store: PersistableStore
     private let engine: BudgetEngine
@@ -77,6 +80,13 @@ final class AppViewModel: ObservableObject {
 
     var currencyDisplayName: String {
         locale.localizedString(forCurrencyCode: effectiveCurrencyCode) ?? effectiveCurrencyCode
+    }
+
+    /// Compact symbol for inline amount entry (falls back to the ISO code when
+    /// the locale has no symbol for the selected currency).
+    var currencySymbol: String {
+        let symbol = locale.currencySymbol ?? ""
+        return symbol.isEmpty ? effectiveCurrencyCode : symbol
     }
 
     var currencyOptions: [String] {
@@ -184,75 +194,6 @@ final class AppViewModel: ObservableObject {
         snapshot.workHours(for: amount)
     }
 
-    // MARK: - Expenses
-
-    @discardableResult
-    func addExpense(category: ExpenseCategory, amount: Money, date: Date? = nil, note: String = "") -> Bool {
-        guard amount > 0 else {
-            notice = Notice(kind: .error, message: t("checkin.invalidAmount"))
-            return false
-        }
-        let entry = ExpenseEntry(
-            date: date ?? currentDate,
-            category: category,
-            amount: amount.rounded(),
-            note: note.trimmingCharacters(in: .whitespacesAndNewlines)
-        )
-        state.entries.append(entry)
-        guard persist() else { return false }
-        notice = Notice(kind: .info, message: t("checkin.saved"))
-        return true
-    }
-
-    func deleteExpense(id: UUID) {
-        state.entries.removeAll { $0.id == id }
-        persist()
-    }
-
-    // MARK: - Bills
-
-    func updateBillAmount(id: UUID, amount: Money) {
-        guard let index = state.bills.firstIndex(where: { $0.id == id }) else { return }
-        state.bills[index] = state.bills[index].recording(amount: amount)
-        persist()
-    }
-
-    func renameBill(id: UUID, name: String?) {
-        guard let index = state.bills.firstIndex(where: { $0.id == id }) else { return }
-        let trimmed = name?.trimmingCharacters(in: .whitespacesAndNewlines)
-        state.bills[index].customName = (trimmed?.isEmpty ?? true) ? nil : trimmed
-        persist()
-    }
-
-    func addBill(category: ExpenseCategory) {
-        guard !state.bills.contains(where: { $0.category == category }) else {
-            notice = Notice(kind: .info, message: t("bills.alreadyExists"))
-            return
-        }
-        state.bills.append(RecurringBill(category: category, monthlyAmount: 0, createdAt: currentDate))
-        persist()
-    }
-
-    func removeBill(id: UUID) {
-        state.bills.removeAll { $0.id == id }
-        persist()
-    }
-
-    func addPresetBills() {
-        let before = state.bills.count
-        state.ensurePresetBills(region: region, now: currentDate)
-        guard state.bills.count != before else {
-            notice = Notice(kind: .info, message: t("bills.alreadyExists"))
-            return
-        }
-        persist()
-    }
-
-    /// Bills the user has not given an amount to yet.
-    var billsNeedingAmount: Int {
-        state.bills.filter { $0.monthlyAmount <= 0 }.count
-    }
-
     // MARK: - Settings
 
     func setCurrencyCode(_ code: String?) {
@@ -307,7 +248,7 @@ final class AppViewModel: ObservableObject {
             let payload = try bridge.read()
             applyImport(payload)
             return true
-        } catch {
+        } catch let error {
             notice = Notice(kind: .error, message: importErrorMessage(error))
             return false
         }
@@ -319,7 +260,7 @@ final class AppViewModel: ObservableObject {
             let payload = try IncomeImportParser.parse(url: url)
             applyImport(payload)
             return true
-        } catch {
+        } catch let error {
             notice = Notice(kind: .error, message: importErrorMessage(error))
             return false
         }
@@ -347,7 +288,8 @@ final class AppViewModel: ObservableObject {
             let url = try backupExporter.export(state, now: currentDate)
             notice = Notice(kind: .info, message: t("notice.backupWritten", url.lastPathComponent))
             return url
-        } catch {
+        } catch let error {
+            _ = error
             notice = Notice(kind: .error, message: t("notice.exportFailed"))
             return nil
         }
@@ -370,7 +312,7 @@ final class AppViewModel: ObservableObject {
                 state = AppState.makeDefault(now: currentDate, region: region)
                 notice = Notice(kind: .error, message: t("notice.loadFailed", error.errorDescription ?? ""))
             }
-        } catch {
+        } catch let error {
             state = AppState.makeDefault(now: currentDate, region: region)
             notice = Notice(kind: .error, message: t("notice.loadFailed", error.localizedDescription))
         }
@@ -381,12 +323,14 @@ final class AppViewModel: ObservableObject {
         localizer = Localizer(languageCode: state.settings.languageCode)
     }
 
+    /// Used by the expense extension; every mutation funnels through this so a
+    /// failed atomic write is always surfaced instead of silently lost.
     @discardableResult
-    private func persist() -> Bool {
+    func persist() -> Bool {
         do {
             try store.save(state)
             return true
-        } catch {
+        } catch let error {
             notice = Notice(kind: .error, message: t("notice.saveFailed", error.localizedDescription))
             return false
         }

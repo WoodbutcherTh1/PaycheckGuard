@@ -28,14 +28,14 @@ struct BackupExporter {
     func export(_ state: AppState, now: Date = Date()) throws -> URL {
         do {
             try fileManager.createDirectory(at: exportDirectoryURL, withIntermediateDirectories: true)
-        } catch {
+        } catch let error {
             throw PersistenceError.writeFailed(error.localizedDescription)
         }
 
         let data: Data
         do {
             data = try encoder.encode(state)
-        } catch {
+        } catch let error {
             throw PersistenceError.encodingFailed(error.localizedDescription)
         }
 
@@ -48,7 +48,7 @@ struct BackupExporter {
             #else
             try data.write(to: url, options: [.atomic])
             #endif
-        } catch {
+        } catch let error {
             throw PersistenceError.writeFailed(error.localizedDescription)
         }
         return url

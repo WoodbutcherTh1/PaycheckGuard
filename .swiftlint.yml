@@ -88,6 +88,8 @@ identifier_name:
   max_length: 45
   excluded:
     - id
+    # `t` is the view model's localization accessor: short on purpose.
+    - t
 
 type_name:
   min_length: 3

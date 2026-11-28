@@ -82,7 +82,7 @@ enum ReceiptAmountParser {
             }
         }
         return String(scalars)
-    
+
     }
 
     // MARK: - Internals

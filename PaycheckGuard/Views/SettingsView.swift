@@ -2,111 +2,41 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 struct SettingsView: View {
+    private enum Field: Hashable {
+        case income
+        case hourly
+        case savings
+    }
+
     @EnvironmentObject private var model: AppViewModel
 
-    @State private var income: Money = 0
-    @State private var hourly: Money = 0
-    @State private var savings: Money = 0
+    @State private var incomeText = ""
+    @State private var hourlyText = ""
+    @State private var savingsText = ""
     @State private var exportDocument: BackupDocument?
     @State private var isExporting = false
+    @FocusState private var focusedField: Field?
 
     var body: some View {
         NavigationStack {
             Form {
-                Section(model.t("settings.language.title")) {
-                    Picker(model.t("settings.language.title"), selection: languageBinding) {
-                        Text(model.t("settings.language.system")).tag(nil as String?)
-                        ForEach(Localizer.supportedLanguages, id: \.self) { code in
-                            Text(Localizer.nativeNames[code] ?? code).tag(Optional(code))
-                        }
-                    }
-                }
-
-                Section(model.t("settings.currency.title")) {
-                    Picker(model.t("settings.currency.title"), selection: currencyBinding) {
-                        Text(model.t("settings.currency.device", model.deviceCurrencyCode))
-                            .tag(nil as String?)
-                        ForEach(model.currencyOptions, id: \.self) { code in
-                            Text(code + " — " + currencyName(code)).tag(Optional(code))
-                        }
-                    }
-                }
-
-                Section {
-                    moneyField(model.t("settings.income.title"), value: $income) { newValue in
-                        model.setMonthlyNetIncome(newValue)
-                    }
-                    moneyField(model.t("settings.hourly.title"), value: $hourly) { newValue in
-                        model.setNetHourlyRate(newValue)
-                    }
-                    moneyField(model.t("settings.savings.title"), value: $savings) { newValue in
-                        model.setSavingsTarget(newValue)
-                    }
-                } header: {
-                    Text(model.t("settings.money.title"))
-                } footer: {
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text(model.t("settings.income.hint"))
-                        Text(model.t("settings.hourly.hint"))
-                        Text(model.t("settings.savings.hint"))
-                    }
-                    .font(.caption)
-                }
-
-                Section {
-                    Text(model.t("settings.import.body"))
-                        .font(.callout)
-                        .foregroundStyle(.secondary)
-                    Button {
-                        model.importFromBridge()
-                    } label: {
-                        Label(model.t("settings.import.button"), systemImage: "arrow.down.doc")
-                    }
-                    if let source = model.state.settings.lastImportSource,
-                       let date = model.state.settings.lastImportAt {
-                        Text(
-                            model.t(
-                                "settings.import.last",
-                                source,
-                                date.formatted(date: .abbreviated, time: .shortened)
-                            )
-                        )
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                    }
-                    if !model.isBridgeAvailable {
-                        Text(model.t("settings.import.unavailable"))
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-                } header: {
-                    Text(model.t("settings.import.title"))
-                }
-
-                Section {
-                    Text(model.t("settings.backup.body"))
-                        .font(.callout)
-                        .foregroundStyle(.secondary)
-                    Button {
-                        prepareExport()
-                    } label: {
-                        Label(model.t("settings.backup.export"), systemImage: "square.and.arrow.up")
-                    }
-                } header: {
-                    Text(model.t("settings.backup.title"))
-                }
-
-                Section(model.t("settings.privacy.title")) {
-                    Text(model.t("settings.privacy.body"))
-                        .font(.callout)
-                        .foregroundStyle(.secondary)
-                    InfoRow(model.t("settings.version")) {
-                        Text(appVersion)
-                            .foregroundStyle(.secondary)
-                    }
+                languageSection
+                currencySection
+                moneySection
+                importSection
+                backupSection
+                privacySection
+            }
+            .scrollContentBackground(.hidden)
+            .background(Theme.background.ignoresSafeArea())
+            .scrollDismissesKeyboard(.interactively)
+            .listRowSeparatorTint(Theme.stroke)
+            .navigationTitle(model.t("tab.settings"))
+            .toolbar {
+                KeyboardDoneToolbar(title: model.t("common.done")) {
+                    focusedField = nil
                 }
             }
-            .navigationTitle(model.t("tab.settings"))
             .onAppear(perform: syncDrafts)
             .onChange(of: model.state.settings) { _, _ in
                 syncDrafts()
@@ -121,6 +51,189 @@ struct SettingsView: View {
             }
         }
     }
+
+    // MARK: - Sections
+
+    private var languageSection: some View {
+        Section {
+            Picker(model.t("settings.language.title"), selection: languageBinding) {
+                Text(model.t("settings.language.system")).tag(nil as String?)
+                ForEach(Localizer.supportedLanguages, id: \.self) { code in
+                    Text(Localizer.nativeNames[code] ?? code).tag(Optional(code))
+                }
+            }
+        } header: {
+            sectionHeader(model.t("settings.language.title"), systemImage: "globe")
+        }
+        .listRowBackground(Theme.surface)
+    }
+
+    private var currencySection: some View {
+        Section {
+            Picker(model.t("settings.currency.title"), selection: currencyBinding) {
+                Text(model.t("settings.currency.device", model.deviceCurrencyCode))
+                    .tag(nil as String?)
+                ForEach(model.currencyOptions, id: \.self) { code in
+                    Text(code + " — " + currencyName(code)).tag(Optional(code))
+                }
+            }
+        } header: {
+            sectionHeader(model.t("settings.currency.title"), systemImage: "banknote")
+        } footer: {
+            Text(model.t("settings.currency.hint"))
+                .font(.caption)
+        }
+        .listRowBackground(Theme.surface)
+    }
+
+    private var moneySection: some View {
+        Section {
+            moneyRow(model.t("settings.income.title"), text: $incomeText, field: .income) { value in
+                model.setMonthlyNetIncome(value)
+            }
+            moneyRow(model.t("settings.hourly.title"), text: $hourlyText, field: .hourly) { value in
+                model.setNetHourlyRate(value)
+            }
+            moneyRow(model.t("settings.savings.title"), text: $savingsText, field: .savings) { value in
+                model.setSavingsTarget(value)
+            }
+        } header: {
+            sectionHeader(model.t("settings.money.title"), systemImage: "creditcard")
+        } footer: {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(model.t("settings.income.hint"))
+                Text(model.t("settings.hourly.hint"))
+                Text(model.t("settings.savings.hint"))
+            }
+            .font(.caption)
+        }
+        .listRowBackground(Theme.surface)
+    }
+
+    private var importSection: some View {
+        Section {
+            Text(model.t("settings.import.body"))
+                .font(.callout)
+                .foregroundStyle(.secondary)
+            Button {
+                model.importFromBridge()
+            } label: {
+                Label(model.t("settings.import.button"), systemImage: "arrow.down.doc")
+                    .frame(minHeight: Theme.minimumTouchTarget)
+            }
+            if let source = model.state.settings.lastImportSource,
+               let date = model.state.settings.lastImportAt {
+                Text(
+                    model.t(
+                        "settings.import.last",
+                        source,
+                        date.formatted(
+                            Date.FormatStyle(date: .abbreviated, time: .shortened).locale(model.locale)
+                        )
+                    )
+                )
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            }
+            if !model.isBridgeAvailable {
+                Text(model.t("settings.import.unavailable"))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        } header: {
+            sectionHeader(model.t("settings.import.title"), systemImage: "square.and.arrow.down")
+        }
+        .listRowBackground(Theme.surface)
+    }
+
+    private var backupSection: some View {
+        Section {
+            Text(model.t("settings.backup.body"))
+                .font(.callout)
+                .foregroundStyle(.secondary)
+            Button {
+                prepareExport()
+            } label: {
+                Label(model.t("settings.backup.export"), systemImage: "square.and.arrow.up")
+                    .frame(minHeight: Theme.minimumTouchTarget)
+            }
+        } header: {
+            sectionHeader(model.t("settings.backup.title"), systemImage: "externaldrive")
+        }
+        .listRowBackground(Theme.surface)
+    }
+
+    private var privacySection: some View {
+        Section {
+            Text(model.t("settings.privacy.body"))
+                .font(.callout)
+                .foregroundStyle(.secondary)
+            InfoRow(model.t("settings.version")) {
+                Text(appVersion)
+                    .foregroundStyle(.secondary)
+            }
+        } header: {
+            sectionHeader(model.t("settings.privacy.title"), systemImage: "lock.shield")
+        }
+        .listRowBackground(Theme.surface)
+    }
+
+    // MARK: - Rows
+
+    private func sectionHeader(_ title: String, systemImage: String) -> some View {
+        Label(title, systemImage: systemImage)
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(.secondary)
+    }
+
+    private func moneyRow(
+        _ title: String,
+        text: Binding<String>,
+        field: Field,
+        onCommit: @escaping (Money) -> Void
+    ) -> some View {
+        VStack(alignment: .leading, spacing: 5) {
+            HStack(spacing: 8) {
+                Text(title)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                Spacer(minLength: 6)
+
+                Text(model.currencySymbol)
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                    .monospacedDigit()
+
+                TextField("0", text: text)
+                    .keyboardType(.decimalPad)
+                    .multilineTextAlignment(.trailing)
+                    .monospacedDigit()
+                    .focused($focusedField, equals: field)
+                    .frame(maxWidth: 150)
+                    .accessibilityLabel(title)
+                    .onChange(of: text.wrappedValue) { _, newValue in
+                        guard let value = AmountInput.parse(newValue, locale: model.locale) else { return }
+                        onCommit(value)
+                    }
+            }
+            .frame(minHeight: Theme.minimumTouchTarget)
+
+            if let message = validationMessage(for: text.wrappedValue) {
+                Text(message)
+                    .font(.caption2.weight(.medium))
+                    .foregroundStyle(Theme.warning)
+            }
+        }
+    }
+
+    private func validationMessage(for text: String) -> String? {
+        guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
+        return AmountInput.parse(text, locale: model.locale) == nil
+            ? model.t("settings.amount.invalid")
+            : nil
+    }
+
+    // MARK: - Bindings
 
     private var languageBinding: Binding<String?> {
         Binding(
@@ -146,29 +259,18 @@ struct SettingsView: View {
         model.locale.localizedString(forCurrencyCode: code) ?? code
     }
 
-    private func moneyField(
-        _ title: String,
-        value: Binding<Money>,
-        onCommit: @escaping (Money) -> Void
-    ) -> some View {
-        TextField(title, value: value, format: .number.precision(.fractionLength(0...2)))
-            .keyboardType(.decimalPad)
-            .multilineTextAlignment(.trailing)
-            .onChange(of: value.wrappedValue) { _, newValue in
-                onCommit(newValue)
-            }
-    }
-
+    /// Refills the drafts from the model without clobbering the field the user
+    /// is currently typing in.
     private func syncDrafts() {
         let settings = model.state.settings
-        if income != settings.monthlyNetIncome {
-            income = settings.monthlyNetIncome
+        if focusedField != .income {
+            incomeText = AmountInput.plain(settings.monthlyNetIncome, locale: model.locale)
         }
-        if hourly != settings.netHourlyRate {
-            hourly = settings.netHourlyRate
+        if focusedField != .hourly {
+            hourlyText = AmountInput.plain(settings.netHourlyRate, locale: model.locale)
         }
-        if savings != settings.savingsTarget {
-            savings = settings.savingsTarget
+        if focusedField != .savings {
+            savingsText = AmountInput.plain(settings.savingsTarget, locale: model.locale)
         }
     }
 

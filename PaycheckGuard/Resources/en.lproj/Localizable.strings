@@ -137,3 +137,53 @@
 
 "chart.amount" = "Amount";
 "chart.category" = "Category";
+
+/* Keyboard, undo, and confirmation */
+"common.done" = "Done";
+"common.undo" = "Undo";
+"common.close" = "Close";
+
+/* Accessibility hints */
+"a11y.undo.hint" = "Restores the last expense change.";
+"a11y.category.hint" = "Selects %@ for this expense.";
+
+/* Quick Check-In polish */
+"checkin.amount.placeholder" = "0";
+"checkin.quickAmounts.title" = "Quick add";
+"checkin.quickAmounts.hint" = "Adds %@ to the amount.";
+"checkin.clearAmount" = "Clear amount";
+"checkin.update" = "Save changes";
+"checkin.updated" = "Expense updated";
+"checkin.deleted" = "Expense deleted";
+"checkin.undone" = "Change undone";
+"checkin.editing" = "Editing %@";
+"checkin.cancelEdit" = "Cancel edit";
+"checkin.editEntry" = "Edit %@";
+"checkin.delete" = "Delete expense";
+"checkin.recent.title" = "Recent expenses";
+"checkin.recent.empty" = "Nothing logged yet. Your first expense will appear here.";
+"checkin.recent.hint" = "Double-tap to edit this expense.";
+"checkin.recent.delete.hint" = "Deletes this expense. You can undo right after.";
+"checkin.validation.hint" = "Enter an amount greater than zero to log this expense.";
+"checkin.scan.hint" = "Reads the total on this device. Nothing is uploaded.";
+
+/* Summary */
+"summary.monthProgress" = "%lld of %lld days passed";
+"summary.empty.action" = "Open Settings";
+
+/* Bills */
+"bills.total.caption" = "The monthly total deducted before your safe-to-spend amount.";
+"bills.empty" = "No bills yet. Add the household bills you pay every month.";
+"bills.needsAmount" = "Needs an amount";
+"bills.edit.hint" = "Double-tap to edit this bill.";
+"bills.add.hint" = "Choose which bill to add.";
+"bills.amount.placeholder" = "0";
+"bills.invalidAmount" = "Enter a valid amount.";
+"bills.amount.hint" = "Leave it at 0 until the bill arrives.";
+"bills.name.title" = "Bill name";
+"bills.history.hint" = "Comparing this month with the trailing average surfaces spikes.";
+"bills.updated" = "Bill saved";
+
+/* Settings */
+"settings.currency.hint" = "The currency also selects the local household bill presets.";
+"settings.amount.invalid" = "Enter a valid amount.";

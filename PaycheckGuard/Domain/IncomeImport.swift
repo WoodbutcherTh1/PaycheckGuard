@@ -179,7 +179,7 @@ struct SharedIncomeBridge {
         let data: Data
         do {
             data = try Data(contentsOf: envelopeURL)
-        } catch {
+        } catch let error {
             throw IncomeImportError.readFailed(error.localizedDescription)
         }
 
@@ -188,7 +188,7 @@ struct SharedIncomeBridge {
         let envelope: IncomeEnvelope
         do {
             envelope = try decoder.decode(IncomeEnvelope.self, from: data)
-        } catch {
+        } catch let error {
             throw IncomeImportError.readFailed(error.localizedDescription)
         }
 

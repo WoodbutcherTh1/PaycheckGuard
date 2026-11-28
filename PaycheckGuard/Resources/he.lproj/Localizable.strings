@@ -137,3 +137,53 @@
 
 "chart.amount" = "סכום";
 "chart.category" = "קטגוריה";
+
+/* מקלדת, ביטול ואישור */
+"common.done" = "סיום";
+"common.undo" = "ביטול פעולה";
+"common.close" = "סגירה";
+
+/* רמזי נגישות */
+"a11y.undo.hint" = "מחזיר את שינוי ההוצאה האחרון.";
+"a11y.category.hint" = "בוחר את %@ עבור ההוצאה הזו.";
+
+/* ליטוש הבדיקה המהירה */
+"checkin.amount.placeholder" = "0";
+"checkin.quickAmounts.title" = "הוספה מהירה";
+"checkin.quickAmounts.hint" = "מוסיף %@ לסכום.";
+"checkin.clearAmount" = "ניקוי הסכום";
+"checkin.update" = "שמירת שינויים";
+"checkin.updated" = "ההוצאה עודכנה";
+"checkin.deleted" = "ההוצאה נמחקה";
+"checkin.undone" = "השינוי בוטל";
+"checkin.editing" = "עריכת %@";
+"checkin.cancelEdit" = "ביטול העריכה";
+"checkin.editEntry" = "עריכת %@";
+"checkin.delete" = "מחיקת ההוצאה";
+"checkin.recent.title" = "הוצאות אחרונות";
+"checkin.recent.empty" = "עוד לא נרשם דבר. ההוצאה הראשונה תופיע כאן.";
+"checkin.recent.hint" = "הקישו פעמיים כדי לערוך את ההוצאה.";
+"checkin.recent.delete.hint" = "מוחק את ההוצאה. אפשר לבטל מיד אחר כך.";
+"checkin.validation.hint" = "יש להזין סכום גדול מאפס כדי לרשום הוצאה.";
+"checkin.scan.hint" = "קורא את הסכום במכשיר. שום דבר לא מועלה לרשת.";
+
+/* סיכום */
+"summary.monthProgress" = "עברו %lld מתוך %lld ימים";
+"summary.empty.action" = "פתיחת ההגדרות";
+
+/* חשבונות */
+"bills.total.caption" = "הסכום החודשי שמנוכה לפני חישוב הסכום הבטוח.";
+"bills.empty" = "אין עדיין חשבונות. הוסיפו את חשבונות הבית החודשיים.";
+"bills.needsAmount" = "חסר סכום";
+"bills.edit.hint" = "הקישו פעמיים כדי לערוך את החשבון.";
+"bills.add.hint" = "בוחרים איזה חשבון להוסיף.";
+"bills.amount.placeholder" = "0";
+"bills.invalidAmount" = "יש להזין סכום תקין.";
+"bills.amount.hint" = "השאירו 0 עד שהחשבון יגיע.";
+"bills.name.title" = "שם החשבון";
+"bills.history.hint" = "השוואת החודש לממוצע האחרון מאתרת קפיצות.";
+"bills.updated" = "החשבון נשמר";
+
+/* הגדרות */
+"settings.currency.hint" = "המטבע קובע גם את תבניות חשבונות הבית המקומיות.";
+"settings.amount.invalid" = "יש להזין סכום תקין.";

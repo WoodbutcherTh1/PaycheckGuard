@@ -44,7 +44,7 @@ private enum VisionTextRecognizer {
         let handler = VNImageRequestHandler(cgImage: image, options: [:])
         do {
             try handler.perform([request])
-        } catch {
+        } catch let error {
             throw VisionReceiptScannerError.recognitionFailed(error.localizedDescription)
         }
 

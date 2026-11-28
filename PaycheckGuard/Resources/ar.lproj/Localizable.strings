@@ -137,3 +137,53 @@
 
 "chart.amount" = "المبلغ";
 "chart.category" = "الفئة";
+
+/* لوحة المفاتيح والتراجع والتأكيد */
+"common.done" = "تم";
+"common.undo" = "تراجع";
+"common.close" = "إغلاق";
+
+/* تلميحات الوصول */
+"a11y.undo.hint" = "يستعيد آخر تغيير على المصروف.";
+"a11y.category.hint" = "يختار %@ لهذا المصروف.";
+
+/* تحسين الفحص السريع */
+"checkin.amount.placeholder" = "0";
+"checkin.quickAmounts.title" = "إضافة سريعة";
+"checkin.quickAmounts.hint" = "يضيف %@ إلى المبلغ.";
+"checkin.clearAmount" = "مسح المبلغ";
+"checkin.update" = "حفظ التغييرات";
+"checkin.updated" = "تم تحديث المصروف";
+"checkin.deleted" = "تم حذف المصروف";
+"checkin.undone" = "تم التراجع عن التغيير";
+"checkin.editing" = "تعديل %@";
+"checkin.cancelEdit" = "إلغاء التعديل";
+"checkin.editEntry" = "تعديل %@";
+"checkin.delete" = "حذف المصروف";
+"checkin.recent.title" = "المصروفات الأخيرة";
+"checkin.recent.empty" = "لم يُسجَّل شيء بعد. سيظهر أول مصروف هنا.";
+"checkin.recent.hint" = "اضغط مرتين لتعديل هذا المصروف.";
+"checkin.recent.delete.hint" = "يحذف هذا المصروف. يمكنك التراجع فورًا.";
+"checkin.validation.hint" = "أدخل مبلغًا أكبر من صفر لتسجيل هذا المصروف.";
+"checkin.scan.hint" = "يقرأ المجموع على هذا الجهاز. لا يُرسل شيء إلى الشبكة.";
+
+/* الملخص */
+"summary.monthProgress" = "مرّ %lld من %lld يومًا";
+"summary.empty.action" = "فتح الإعدادات";
+
+/* الفواتير */
+"bills.total.caption" = "المجموع الشهري المخصوم قبل حساب المبلغ الآمن للإنفاق.";
+"bills.empty" = "لا فواتير بعد. أضف فواتير المنزل التي تدفعها شهريًا.";
+"bills.needsAmount" = "المبلغ ناقص";
+"bills.edit.hint" = "اضغط مرتين لتعديل هذه الفاتورة.";
+"bills.add.hint" = "اختر الفاتورة التي تريد إضافتها.";
+"bills.amount.placeholder" = "0";
+"bills.invalidAmount" = "أدخل مبلغًا صالحًا.";
+"bills.amount.hint" = "اتركه 0 حتى تصل الفاتورة.";
+"bills.name.title" = "اسم الفاتورة";
+"bills.history.hint" = "مقارنة هذا الشهر بالمتوسط الأخير تكشف الزيادات.";
+"bills.updated" = "تم حفظ الفاتورة";
+
+/* الإعدادات */
+"settings.currency.hint" = "تحدد العملة أيضًا قوالب فواتير المنزل المحلية.";
+"settings.amount.invalid" = "أدخل مبلغًا صالحًا.";

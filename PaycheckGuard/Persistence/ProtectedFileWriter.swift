@@ -52,13 +52,13 @@ struct ProtectedFileWriter: PersistableStore {
         let data: Data
         do {
             data = try Data(contentsOf: dataFileURL)
-        } catch {
+        } catch let error {
             throw PersistenceError.readFailed(error.localizedDescription)
         }
 
         do {
             return try decoder.decode(AppState.self, from: data)
-        } catch {
+        } catch let error {
             // Never silently overwrite a file we do not understand.
             let quarantined = try? quarantineCorruptFile()
             throw PersistenceError.corruptData(
@@ -74,13 +74,13 @@ struct ProtectedFileWriter: PersistableStore {
         let data: Data
         do {
             data = try encoder.encode(state)
-        } catch {
+        } catch let error {
             throw PersistenceError.encodingFailed(error.localizedDescription)
         }
 
         do {
             try data.write(to: dataFileURL, options: writingOptions)
-        } catch {
+        } catch let error {
             throw PersistenceError.writeFailed(error.localizedDescription)
         }
 
@@ -100,7 +100,7 @@ struct ProtectedFileWriter: PersistableStore {
 
         do {
             try fileManager.moveItem(at: dataFileURL, to: destination)
-        } catch {
+        } catch let error {
             throw PersistenceError.writeFailed(error.localizedDescription)
         }
 
@@ -145,7 +145,7 @@ struct ProtectedFileWriter: PersistableStore {
     private func createDirectoryIfNeeded(_ url: URL) throws {
         do {
             try fileManager.createDirectory(at: url, withIntermediateDirectories: true)
-        } catch {
+        } catch let error {
             throw PersistenceError.writeFailed(error.localizedDescription)
         }
     }
