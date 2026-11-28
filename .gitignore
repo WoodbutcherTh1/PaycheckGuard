@@ -1,0 +1,46 @@
+# Xcode — the project is generated from project.yml via XcodeGen.
+*.xcodeproj
+*.xcworkspace
+PaycheckGuard/Info.plist
+PaycheckGuard/PaycheckGuard.entitlements
+
+# Build products
+build/
+DerivedData/
+*.ipa
+*.dSYM
+*.dSYM.zip
+*.xcresult
+*.xcarchive
+TestResults/
+
+# User state
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+*.moved-aside
+timeline.xctimeline
+
+# Swift Package Manager (no runtime dependencies; kept for local tooling)
+.swiftpm/
+.build/
+Package.resolved
+
+# Secrets — never commit these
+.env
+.env.*
+!.env.example
+*.p12
+*.mobileprovision
+*.cer
+*.key
+secrets/
+gitleaks-report.json
+xcodebuild.log
+
+# macOS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

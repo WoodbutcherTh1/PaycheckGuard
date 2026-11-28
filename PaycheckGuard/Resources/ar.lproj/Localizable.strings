@@ -1,0 +1,139 @@
+/* PaycheckGuard — العربية */
+
+"app.name" = "PaycheckGuard";
+
+"tab.summary" = "الملخص";
+"tab.checkin" = "فحص سريع";
+"tab.bills" = "الفواتير والتسريبات";
+"tab.settings" = "الإعدادات";
+
+"common.ok" = "حسنًا";
+"common.cancel" = "إلغاء";
+"common.save" = "حفظ";
+"common.notice" = "تنبيه";
+"common.error" = "خطأ";
+
+"category.rent" = "الإيجار / الرهن";
+"category.propertyTax" = "ضريبة العقار / البلدية";
+"category.propertyTax.il" = "الأرنونا / ضريبة البلدية";
+"category.electricity" = "الكهرباء";
+"category.water" = "الماء";
+"category.heatingGas" = "الغاز / التدفئة";
+"category.heatingGas.il" = "غاز الطهي";
+"category.buildingFee" = "رسوم المبنى / إدارة العقار";
+"category.buildingFee.il" = "رسوم البناية (ועד בית)";
+"category.internetMobile" = "الإنترنت / الهاتف";
+"category.groceries" = "البقالة";
+"category.fuelCommute" = "الوقود / التنقل";
+"category.coffeeDrinks" = "القهوة / المشروبات";
+"category.eatingOut" = "الأكل خارج المنزل";
+"category.subscriptions" = "الاشتراكات";
+"category.impulseOther" = "مشتريات اندفاعية / أخرى";
+"category.savingsGoal" = "هدف الادخار";
+
+"bucket.fixedBills" = "فواتير المنزل الثابتة";
+"bucket.dailyNeeds" = "الاحتياجات اليومية";
+"bucket.dailyLeaks" = "التسريبات اليومية";
+"bucket.savingsGoal" = "أهداف الادخار";
+
+"summary.safeToSpend.title" = "المبلغ الآمن للإنفاق اليوم";
+"summary.safeToSpend.caption" = "المبلغ اليومي الآمن حتى نهاية الشهر، بعد الفواتير الثابتة وهدف الادخار وما أنفقته بالفعل.";
+"summary.safeToSpend.overBudget" = "تجاوزت ميزانية هذا الشهر — المبلغ الآمن صفر.";
+"summary.daysLeft" = "بقي %lld يومًا هذا الشهر";
+"summary.monthOverview.title" = "هذا الشهر";
+"summary.income.title" = "صافي الدخل الشهري";
+"summary.fixedBills.title" = "الفواتير الثابتة";
+"summary.variableSpend.title" = "المصروفات المتغيرة";
+"summary.savings.title" = "المُدخر";
+"summary.savingsOfTarget" = "من هدف %@";
+"summary.ratios.title" = "النسبة من الدخل";
+"summary.breakdown.title" = "إلى أين ذهب كل %@";
+"summary.breakdown.empty" = "لم تُسجَّل مصروفات هذا الشهر بعد.";
+"summary.workHours" = "%@ ساعة عمل";
+"summary.workHours.unavailable" = "أضف أجر الساعة في الإعدادات";
+"summary.empty" = "أضف دخلك الشهري في الإعدادات لمعرفة المبلغ الآمن للإنفاق.";
+
+"checkin.prompt" = "على ماذا أنفقت اليوم — وقود، قهوة أو مشروبات، بقالة، أم فواتير؟";
+"checkin.todayTotal" = "اليوم: %@";
+"checkin.category" = "الفئة";
+"checkin.amount" = "المبلغ";
+"checkin.note" = "ملاحظة";
+"checkin.note.placeholder" = "على ماذا كان؟ (اختياري)";
+"checkin.scan.title" = "مسح إيصال";
+"checkin.scan.camera" = "المسح بالكاميرا";
+"checkin.scan.photo" = "اختيار صورة";
+"checkin.scan.reading" = "يقرأ الإيصال على هذا الجهاز…";
+"checkin.scan.found" = "المبلغ المكتشف: %@";
+"checkin.scan.none" = "لم يُعثر على مبلغ. يمكنك كتابته يدويًا.";
+"checkin.save" = "إضافة مصروف";
+"checkin.saved" = "تمت إضافة المصروف";
+"checkin.invalidAmount" = "أدخل مبلغًا أكبر من صفر.";
+
+"bills.recurring.title" = "الفواتير المتكررة";
+"bills.monthlyTotal" = "الفواتير الثابتة هذا الشهر";
+"bills.needingAmount" = "%lld فواتير تحتاج مبلغًا";
+"bills.add" = "إضافة فاتورة";
+"bills.presets" = "إضافة فواتير منزلية جاهزة";
+"bills.amount" = "المبلغ الشهري";
+"bills.name.placeholder" = "اسم مخصص (اختياري)";
+"bills.average" = "متوسط 3 أشهر: %@";
+"bills.delete" = "حذف الفاتورة";
+"bills.alreadyExists" = "هذه الفاتورة موجودة بالفعل.";
+"bills.leaks.title" = "التسريبات والفرص";
+"bills.leaks.empty" = "لا توجد تسريبات. عمل جيد.";
+"bills.leak.spike.title" = "%@ ارتفع بنسبة %@ فوق متوسطه";
+"bills.leak.spike.body" = "دفعت %@ هذا الشهر مقابل %@ في المتوسط.";
+"bills.leak.frequency.title" = "تسريب في %@";
+"bills.leak.frequency.body" = "%lld مشتريات في %lld أيام — نحو %@ شهريًا.";
+"bills.leak.pace.title" = "وتيرة تتجاوز الميزانية";
+"bills.leak.pace.body" = "بهذه الوتيرة ستنفق %@ مقابل ميزانية %@.";
+"bills.leak.saving" = "خفض الخُمس يوفر نحو %@ (%@).";
+
+"settings.language.title" = "اللغة";
+"settings.language.system" = "حسب الجهاز";
+"settings.currency.title" = "العملة";
+"settings.currency.device" = "عملة الجهاز (%@)";
+"settings.money.title" = "الدخل والأهداف";
+"settings.income.title" = "صافي الدخل الشهري";
+"settings.income.hint" = "صافي الراتب بعد الضرائب والاستقطاعات.";
+"settings.hourly.title" = "أجر الساعة الصافي";
+"settings.hourly.hint" = "يُستخدم لعرض تكلفة كل مصروف بساعات العمل.";
+"settings.savings.title" = "هدف الادخار الشهري";
+"settings.savings.hint" = "يُخصم قبل حساب المبلغ الآمن للإنفاق.";
+"settings.import.title" = "استيراد من HoursTracker";
+"settings.import.body" = "قراءة ملخص صافي الدخل الشهري من حاوية App Group مشتركة، أو فتح رابط paycheckguard://.";
+"settings.import.button" = "استيراد الآن";
+"settings.import.success" = "تم استيراد الدخل";
+"settings.import.failed" = "فشل الاستيراد. تحقق من الملف أو الرابط.";
+"settings.import.last" = "استُورد من %@ في %@";
+"settings.import.unavailable" = "الحاوية المشتركة غير متاحة. يمكنك دائمًا إدخال الدخل يدويًا.";
+"settings.backup.title" = "نسخة احتياطية محلية";
+"settings.backup.body" = "صدّر بياناتك بصيغة JSON. يبقى الملف على جهازك حتى تختار مشاركته.";
+"settings.backup.export" = "تصدير JSON";
+"settings.privacy.title" = "الخصوصية";
+"settings.privacy.body" = "كل شيء يبقى على هذا الجهاز. لا حسابات، لا تحليلات، لا شبكة.";
+"settings.version" = "الإصدار";
+
+"notice.corruptQuarantined" = "نُقل ملف بيانات تالف إلى الحجر (%@). نبدأ من جديد.";
+"notice.loadFailed" = "تعذر تحميل بياناتك: %@";
+"notice.saveFailed" = "تعذر حفظ بياناتك: %@";
+"notice.backupWritten" = "تم حفظ النسخة الاحتياطية: %@";
+"notice.exportFailed" = "فشل تصدير النسخة الاحتياطية.";
+
+"error.persistence.fileNotFound" = "لا توجد بيانات محفوظة بعد.";
+"error.persistence.readFailed" = "تعذر قراءة ملف البيانات.";
+"error.persistence.encodingFailed" = "تعذر ترميز البيانات.";
+"error.persistence.writeFailed" = "تعذر كتابة ملف البيانات.";
+"error.persistence.corruptData" = "تلف ملف البيانات ونُقل إلى الحجر.";
+
+"error.import.unsupportedLink" = "هذا الرابط ليس رابط دخل PaycheckGuard.";
+"error.import.missingIncome" = "لم يتضمن الاستيراد دخلًا شهريًا.";
+"error.import.invalidAmount" = "يحتوي الاستيراد على مبلغ غير صالح.";
+"error.import.invalidCurrency" = "يحتوي الاستيراد على رمز عملة غير صالح.";
+"error.import.containerUnavailable" = "الحاوية المشتركة غير متاحة.";
+"error.import.noPayload" = "لم تتم مشاركة ملخص دخل بعد.";
+"error.import.readFailed" = "تعذر قراءة ملخص الدخل المشترك.";
+"error.scan.failed" = "تعذر قراءة نص الإيصال.";
+
+"chart.amount" = "المبلغ";
+"chart.category" = "الفئة";

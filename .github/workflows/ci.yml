@@ -1,0 +1,85 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  secrets:
+    name: Secret scan (gitleaks)
+    runs-on: macos-26
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install gitleaks
+        run: brew install gitleaks
+      - name: Scan repository history
+        run: gitleaks detect --source . --redact --no-banner --exit-code 1
+
+  lint:
+    name: SwiftLint (strict)
+    runs-on: macos-26
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install tooling
+        run: brew install swiftlint xcodegen
+      - name: Generate project
+        run: xcodegen generate
+      - name: Lint
+        run: swiftlint lint --strict --reporter github-actions-logging
+
+  test:
+    name: Build & test (iOS Simulator)
+    runs-on: macos-26
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install tooling
+        run: brew install xcodegen
+      - name: Generate project
+        run: xcodegen generate
+      - name: Select iPhone simulator
+        id: simulator
+        run: |
+          set -euo pipefail
+          DEVICE_NAME="$(xcrun simctl list devices available | grep -Eo 'iPhone [^(]+' | head -n 1 | sed 's/[[:space:]]*$//')"
+          if [ -z "${DEVICE_NAME}" ]; then
+            echo "No available iPhone simulator found." >&2
+            exit 1
+          fi
+          echo "Using simulator: ${DEVICE_NAME}"
+          echo "name=${DEVICE_NAME}" >> "${GITHUB_OUTPUT}"
+      - name: Run tests
+        run: |
+          set -o pipefail
+          xcodebuild test \
+            -project PaycheckGuard.xcodeproj \
+            -scheme PaycheckGuard \
+            -destination "platform=iOS Simulator,name=${{ steps.simulator.outputs.name }}" \
+            -derivedDataPath build \
+            -resultBundlePath TestResults.xcresult \
+            -enableCodeCoverage YES \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            | tee xcodebuild.log
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: TestResults
+          path: |
+            TestResults.xcresult
+            xcodebuild.log
+          if-no-files-found: warn

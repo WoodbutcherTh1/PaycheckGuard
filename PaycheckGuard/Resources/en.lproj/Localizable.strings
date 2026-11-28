@@ -1,0 +1,139 @@
+/* PaycheckGuard — English (development language) */
+
+"app.name" = "PaycheckGuard";
+
+"tab.summary" = "Summary";
+"tab.checkin" = "Quick Check-In";
+"tab.bills" = "Bills & Leaks";
+"tab.settings" = "Settings";
+
+"common.ok" = "OK";
+"common.cancel" = "Cancel";
+"common.save" = "Save";
+"common.notice" = "Notice";
+"common.error" = "Error";
+
+"category.rent" = "Rent / Mortgage";
+"category.propertyTax" = "Property / Council Tax";
+"category.propertyTax.il" = "Arnona / Municipal Tax";
+"category.electricity" = "Electricity";
+"category.water" = "Water";
+"category.heatingGas" = "Gas / Heating";
+"category.heatingGas.il" = "Cooking Gas";
+"category.buildingFee" = "HOA / Building Fee";
+"category.buildingFee.il" = "Va'ad Bayit / Building Fee";
+"category.internetMobile" = "Internet / Mobile";
+"category.groceries" = "Groceries";
+"category.fuelCommute" = "Fuel / Commute";
+"category.coffeeDrinks" = "Coffee / Drinks";
+"category.eatingOut" = "Eating Out";
+"category.subscriptions" = "Subscriptions";
+"category.impulseOther" = "Impulse / Other";
+"category.savingsGoal" = "Savings Goal";
+
+"bucket.fixedBills" = "Fixed house bills";
+"bucket.dailyNeeds" = "Daily needs";
+"bucket.dailyLeaks" = "Daily leaks";
+"bucket.savingsGoal" = "Savings goals";
+
+"summary.safeToSpend.title" = "Safe to spend today";
+"summary.safeToSpend.caption" = "The safe daily amount until the end of the month, after fixed bills, your savings target and what you already spent.";
+"summary.safeToSpend.overBudget" = "You are over budget this month — safe to spend is 0.";
+"summary.daysLeft" = "%lld days left this month";
+"summary.monthOverview.title" = "This month";
+"summary.income.title" = "Monthly net income";
+"summary.fixedBills.title" = "Fixed bills";
+"summary.variableSpend.title" = "Variable spending";
+"summary.savings.title" = "Saved";
+"summary.savingsOfTarget" = "of %@ target";
+"summary.ratios.title" = "Share of income";
+"summary.breakdown.title" = "Where every %@ went";
+"summary.breakdown.empty" = "No spending logged this month yet.";
+"summary.workHours" = "%@ hours of work";
+"summary.workHours.unavailable" = "Add an hourly rate in Settings";
+"summary.empty" = "Add your monthly income in Settings to unlock your safe-to-spend amount.";
+
+"checkin.prompt" = "What did you spend on today — fuel, coffee or drinks, groceries, or bills?";
+"checkin.todayTotal" = "Today: %@";
+"checkin.category" = "Category";
+"checkin.amount" = "Amount";
+"checkin.note" = "Note";
+"checkin.note.placeholder" = "What was it for? (optional)";
+"checkin.scan.title" = "Scan a receipt";
+"checkin.scan.camera" = "Scan with camera";
+"checkin.scan.photo" = "Choose a photo";
+"checkin.scan.reading" = "Reading the receipt on this device…";
+"checkin.scan.found" = "Detected amount: %@";
+"checkin.scan.none" = "No amount found. You can type it in.";
+"checkin.save" = "Add expense";
+"checkin.saved" = "Expense added";
+"checkin.invalidAmount" = "Enter an amount greater than zero.";
+
+"bills.recurring.title" = "Recurring bills";
+"bills.monthlyTotal" = "Fixed bills this month";
+"bills.needingAmount" = "%lld bills still need an amount";
+"bills.add" = "Add bill";
+"bills.presets" = "Add preset household bills";
+"bills.amount" = "Monthly amount";
+"bills.name.placeholder" = "Custom label (optional)";
+"bills.average" = "3-month average: %@";
+"bills.delete" = "Delete bill";
+"bills.alreadyExists" = "That bill already exists.";
+"bills.leaks.title" = "Leaks & opportunities";
+"bills.leaks.empty" = "No leaks detected. Nice work.";
+"bills.leak.spike.title" = "%@ jumped %@ above its 3-month average";
+"bills.leak.spike.body" = "You paid %@ this month versus %@ on average.";
+"bills.leak.frequency.title" = "%@ is leaking";
+"bills.leak.frequency.body" = "%lld purchases in %lld days — about %@ a month.";
+"bills.leak.pace.title" = "On pace to overspend";
+"bills.leak.pace.body" = "At this pace you will spend %@ against a %@ budget.";
+"bills.leak.saving" = "Cutting a fifth saves about %@ (%@).";
+
+"settings.language.title" = "Language";
+"settings.language.system" = "Follow device";
+"settings.currency.title" = "Currency";
+"settings.currency.device" = "Device currency (%@)";
+"settings.money.title" = "Income & targets";
+"settings.income.title" = "Monthly net income";
+"settings.income.hint" = "Take-home pay after taxes and deductions.";
+"settings.hourly.title" = "Net hourly rate";
+"settings.hourly.hint" = "Used to show what each expense costs in work hours.";
+"settings.savings.title" = "Monthly savings target";
+"settings.savings.hint" = "Set aside before the safe-to-spend amount is calculated.";
+"settings.import.title" = "HoursTracker import";
+"settings.import.body" = "Read a monthly net-pay summary from the shared App Group container, or open a paycheckguard:// income link.";
+"settings.import.button" = "Import now";
+"settings.import.success" = "Income imported";
+"settings.import.failed" = "Import failed. Check the shared file or link.";
+"settings.import.last" = "Imported from %@ on %@";
+"settings.import.unavailable" = "The shared container is not available. You can always enter income manually.";
+"settings.backup.title" = "Local backup";
+"settings.backup.body" = "Export your data as JSON. The file stays on your device until you choose to share it.";
+"settings.backup.export" = "Export JSON";
+"settings.privacy.title" = "Privacy";
+"settings.privacy.body" = "Everything stays on this device. No accounts, no analytics, no network.";
+"settings.version" = "Version";
+
+"notice.corruptQuarantined" = "A damaged data file was moved to quarantine (%@). Starting fresh.";
+"notice.loadFailed" = "Could not load your data: %@";
+"notice.saveFailed" = "Could not save your data: %@";
+"notice.backupWritten" = "Backup saved: %@";
+"notice.exportFailed" = "Backup export failed.";
+
+"error.persistence.fileNotFound" = "No saved data yet.";
+"error.persistence.readFailed" = "Could not read the data file.";
+"error.persistence.encodingFailed" = "Could not encode the data.";
+"error.persistence.writeFailed" = "Could not write the data file.";
+"error.persistence.corruptData" = "The data file was damaged and has been quarantined.";
+
+"error.import.unsupportedLink" = "That link is not a PaycheckGuard income link.";
+"error.import.missingIncome" = "The import did not include a monthly income.";
+"error.import.invalidAmount" = "The import contains an invalid amount.";
+"error.import.invalidCurrency" = "The import contains an invalid currency code.";
+"error.import.containerUnavailable" = "The shared container is not available.";
+"error.import.noPayload" = "No income summary has been shared yet.";
+"error.import.readFailed" = "Could not read the shared income summary.";
+"error.scan.failed" = "Could not read the receipt text.";
+
+"chart.amount" = "Amount";
+"chart.category" = "Category";

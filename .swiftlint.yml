@@ -1,0 +1,142 @@
+# PaycheckGuard — strict lint posture.
+# Financial data is sensitive: prefer explicit, crash-free, leak-free code.
+# CI runs `swiftlint lint --strict`, so every warning must be fixed.
+
+included:
+  - PaycheckGuard
+  - PaycheckGuardTests
+
+excluded:
+  - build
+  - DerivedData
+  - PaycheckGuard/Info.plist
+  - PaycheckGuard/PaycheckGuard.entitlements
+  - PaycheckGuard/Resources/Localizable.xcstrings
+  - PaycheckGuard/Resources/PrivacyInfo.xcprivacy
+
+# Rules that are opt-in but mandatory for this project.
+opt_in_rules:
+  - array_init
+  - closure_spacing
+  - contains_over_first_not_nil
+  - empty_count
+  - empty_string
+  - explicit_init
+  - fatal_error_message
+  - file_name_no_space
+  - first_where
+  - force_unwrapping
+  - identical_operands
+  - last_where
+  - literal_expression_end_indentation
+  - operator_usage_whitespace
+  - overridden_super_call
+  - prohibited_super_call
+  - redundant_nil_coalescing
+  - sorted_imports
+  - strict_fileprivate
+  - toggle_bool
+  - unavailable_function
+  - untyped_error_in_catch
+  - yoda_condition
+
+disabled_rules:
+  - todo
+  - nesting
+  # SwiftUI's multiple trailing closures (Section { } header: { }) are the
+  # idiomatic style and are allowed here.
+  - multiple_closures_with_trailing_closure
+  # Identifiers legitimately lead the parameter list (`id: UUID = UUID()`).
+  - function_default_parameter_at_end
+
+analyzer_rules:
+  - unused_declaration
+  - unused_import
+
+line_length:
+  warning: 120
+  error: 160
+  ignores_urls: true
+  ignores_interpolated_strings: true
+
+file_length:
+  warning: 450
+  error: 700
+
+type_body_length:
+  warning: 400
+  error: 520
+
+function_body_length:
+  warning: 60
+  error: 100
+
+function_parameter_count:
+  warning: 8
+  error: 12
+
+cyclomatic_complexity:
+  warning: 12
+  error: 20
+
+cognitive_complexity:
+  warning: 15
+  error: 25
+
+identifier_name:
+  min_length: 2
+  max_length: 45
+  excluded:
+    - id
+
+type_name:
+  min_length: 3
+  max_length: 45
+
+large_tuple:
+  warning: 3
+  error: 4
+
+force_cast: error
+force_try: error
+force_unwrapping: error
+explicit_init: warning
+empty_count: error
+empty_string: warning
+untyped_error_in_catch: error
+
+# Custom rules: data-safety and side-channel avoidance.
+custom_rules:
+  no_print_statements:
+    name: "No print statements"
+    regex: '(^|[^A-Za-z0-9_])print\('
+    message: "Do not print. Financial values must never reach stdout or logs; use a redacting logger or surface errors in the UI."
+    severity: error
+  no_nslog:
+    name: "No NSLog"
+    regex: '\bNSLog\('
+    message: "NSLog writes to the system log where financial data can leak. Surface errors in the UI instead."
+    severity: error
+  no_user_defaults_storage:
+    name: "No UserDefaults storage"
+    regex: '\bUserDefaults\b'
+    message: "All persisted state must go through PersistableStore/ProtectedFileWriter so it is file-protected and quarantined on corruption."
+    severity: error
+  no_unprotected_documents_write:
+    name: "No ad-hoc writes in Documents"
+    regex: 'urls\(for:\s*\.documentDirectory'
+    message: "Documents writes must go through ProtectedFileWriter (atomic writes, file protection, corruption quarantine)."
+    severity: error
+    excluded:
+      - "PaycheckGuard/Persistence/ProtectedFileWriter.swift"
+      - "PaycheckGuard/Persistence/BackupExporter.swift"
+  no_http_plaintext:
+    name: "No cleartext HTTP"
+    regex: 'http://'
+    message: "PaycheckGuard operates fully offline. Cleartext network endpoints are not allowed."
+    severity: error
+  no_hardcoded_secret_assignment:
+    name: "No embedded secrets"
+    regex: '(?i)(api[_-]?key|secret|token|password)\s*[:=]\s*"[^"]{8,}"'
+    message: "Never embed credentials. Secrets are rejected by CI (gitleaks) and must never ship in the app binary."
+    severity: error

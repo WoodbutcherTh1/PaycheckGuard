@@ -1,0 +1,139 @@
+/* PaycheckGuard — עברית */
+
+"app.name" = "PaycheckGuard";
+
+"tab.summary" = "סיכום";
+"tab.checkin" = "בדיקה מהירה";
+"tab.bills" = "חשבונות ודליפות";
+"tab.settings" = "הגדרות";
+
+"common.ok" = "אישור";
+"common.cancel" = "ביטול";
+"common.save" = "שמירה";
+"common.notice" = "עדכון";
+"common.error" = "שגיאה";
+
+"category.rent" = "שכר דירה / משכנתא";
+"category.propertyTax" = "ארנונה";
+"category.propertyTax.il" = "ארנונה";
+"category.electricity" = "חשמל";
+"category.water" = "מים";
+"category.heatingGas" = "גז / חימום";
+"category.heatingGas.il" = "גז בישול";
+"category.buildingFee" = "ועד בית";
+"category.buildingFee.il" = "ועד בית";
+"category.internetMobile" = "אינטרנט / סלולר";
+"category.groceries" = "קניות מזון";
+"category.fuelCommute" = "דלק / נסיעות";
+"category.coffeeDrinks" = "קפה / שתייה";
+"category.eatingOut" = "אוכל בחוץ";
+"category.subscriptions" = "מנויים";
+"category.impulseOther" = "דחפים / שונות";
+"category.savingsGoal" = "יעד חיסכון";
+
+"bucket.fixedBills" = "חשבונות בית קבועים";
+"bucket.dailyNeeds" = "צרכים יומיים";
+"bucket.dailyLeaks" = "דליפות יומיות";
+"bucket.savingsGoal" = "יעדי חיסכון";
+
+"summary.safeToSpend.title" = "מותר להוציא היום";
+"summary.safeToSpend.caption" = "הסכום הבטוח ליום עד סוף החודש, אחרי חשבונות קבועים, יעד החיסכון ומה שכבר הוצאתם.";
+"summary.safeToSpend.overBudget" = "עברתם את התקציב החודש — הסכום הבטוח הוא 0.";
+"summary.daysLeft" = "נותרו %lld ימים בחודש";
+"summary.monthOverview.title" = "החודש";
+"summary.income.title" = "הכנסה חודשית נטו";
+"summary.fixedBills.title" = "חשבונות קבועים";
+"summary.variableSpend.title" = "הוצאות משתנות";
+"summary.savings.title" = "נחסך";
+"summary.savingsOfTarget" = "מתוך יעד %@";
+"summary.ratios.title" = "חלק מההכנסה";
+"summary.breakdown.title" = "לאן נעלם כל %@";
+"summary.breakdown.empty" = "עוד לא נרשמו הוצאות החודש.";
+"summary.workHours" = "%@ שעות עבודה";
+"summary.workHours.unavailable" = "הוסיפו תעריף שעתי בהגדרות";
+"summary.empty" = "הזינו הכנסה חודשית בהגדרות כדי לחשב את הסכום הבטוח להוצאה.";
+
+"checkin.prompt" = "על מה הוצאתם היום — דלק, קפה או שתייה, קניות או חשבונות?";
+"checkin.todayTotal" = "היום: %@";
+"checkin.category" = "קטגוריה";
+"checkin.amount" = "סכום";
+"checkin.note" = "הערה";
+"checkin.note.placeholder" = "על מה זה היה? (לא חובה)";
+"checkin.scan.title" = "סריקת קבלה";
+"checkin.scan.camera" = "סריקה במצלמה";
+"checkin.scan.photo" = "בחירת תמונה";
+"checkin.scan.reading" = "קורא את הקבלה במכשיר…";
+"checkin.scan.found" = "זוהה סכום: %@";
+"checkin.scan.none" = "לא זוהה סכום. אפשר להקליד ידנית.";
+"checkin.save" = "הוספת הוצאה";
+"checkin.saved" = "ההוצאה נוספה";
+"checkin.invalidAmount" = "יש להזין סכום גדול מאפס.";
+
+"bills.recurring.title" = "חשבונות מתחזרים";
+"bills.monthlyTotal" = "חשבונות קבועים החודש";
+"bills.needingAmount" = "ל-%lld חשבונות עדיין חסר סכום";
+"bills.add" = "הוספת חשבון";
+"bills.presets" = "הוספת חשבונות בית לדוגמה";
+"bills.amount" = "סכום חודשי";
+"bills.name.placeholder" = "שם מותאם (לא חובה)";
+"bills.average" = "ממוצע 3 חודשים: %@";
+"bills.delete" = "מחיקת חשבון";
+"bills.alreadyExists" = "החשבון הזה כבר קיים.";
+"bills.leaks.title" = "דליפות והזדמנויות";
+"bills.leaks.empty" = "לא נמצאו דליפות. כל הכבוד.";
+"bills.leak.spike.title" = "%@ קפץ ב-%@ מעל הממוצע";
+"bills.leak.spike.body" = "החודש שולם %@ לעומת %@ בממוצע.";
+"bills.leak.frequency.title" = "דליפה ב%@";
+"bills.leak.frequency.body" = "%lld רכישות ב-%lld ימים — כ-%@ בחודש.";
+"bills.leak.pace.title" = "בקצב של חריגה";
+"bills.leak.pace.body" = "בקצב הזה תסיימו עם %@ מול תקציב של %@.";
+"bills.leak.saving" = "קיצוץ של חמישית חוסך כ-%@ (%@).";
+
+"settings.language.title" = "שפה";
+"settings.language.system" = "לפי המכשיר";
+"settings.currency.title" = "מטבע";
+"settings.currency.device" = "מטבע המכשיר (%@)";
+"settings.money.title" = "הכנסה ויעדים";
+"settings.income.title" = "הכנסה חודשית נטו";
+"settings.income.hint" = "הנטו שמגיע לחשבון אחרי מסים וניכויים.";
+"settings.hourly.title" = "תעריף שעתי נטו";
+"settings.hourly.hint" = "משמש להצגת עלות כל הוצאה בשעות עבודה.";
+"settings.savings.title" = "יעד חיסכון חודשי";
+"settings.savings.hint" = "מופרש לפני חישוב הסכום הבטוח להוצאה.";
+"settings.import.title" = "ייבוא מ-HoursTracker";
+"settings.import.body" = "קריאת סיכום נטו חודשי מתיקיית App Group משותפת, או פתיחת קישור paycheckguard://.";
+"settings.import.button" = "ייבוא עכשיו";
+"settings.import.success" = "ההכנסה יובאה";
+"settings.import.failed" = "הייבוא נכשל. בדקו את הקובץ או הקישור.";
+"settings.import.last" = "יובא מ-%@ ב-%@";
+"settings.import.unavailable" = "התיקייה המשותפת לא זמינה. אפשר תמיד להזין הכנסה ידנית.";
+"settings.backup.title" = "גיבוי מקומי";
+"settings.backup.body" = "ייצוא הנתונים כקובץ JSON. הקובץ נשאר במכשיר עד שתשתפו אותו.";
+"settings.backup.export" = "ייצוא JSON";
+"settings.privacy.title" = "פרטיות";
+"settings.privacy.body" = "הכול נשאר במכשיר. אין חשבונות, אין אנליטיקה ואין רשת.";
+"settings.version" = "גרסה";
+
+"notice.corruptQuarantined" = "קובץ נתונים פגום הועבר להסגר (%@). מתחילים מחדש.";
+"notice.loadFailed" = "טעינת הנתונים נכשלה: %@";
+"notice.saveFailed" = "שמירת הנתונים נכשלה: %@";
+"notice.backupWritten" = "הגיבוי נשמר: %@";
+"notice.exportFailed" = "ייצוא הגיבוי נכשל.";
+
+"error.persistence.fileNotFound" = "אין עדיין נתונים שמורים.";
+"error.persistence.readFailed" = "לא ניתן לקרוא את קובץ הנתונים.";
+"error.persistence.encodingFailed" = "לא ניתן לקודד את הנתונים.";
+"error.persistence.writeFailed" = "לא ניתן לכתוב את קובץ הנתונים.";
+"error.persistence.corruptData" = "קובץ הנתונים נפגע והועבר להסגר.";
+
+"error.import.unsupportedLink" = "הקישור אינו קישור הכנסה של PaycheckGuard.";
+"error.import.missingIncome" = "הייבוא לא כלל הכנסה חודשית.";
+"error.import.invalidAmount" = "הייבוא מכיל סכום לא תקין.";
+"error.import.invalidCurrency" = "הייבוא מכיל קוד מטבע לא תקין.";
+"error.import.containerUnavailable" = "התיקייה המשותפת אינה זמינה.";
+"error.import.noPayload" = "עוד לא שותף סיכום הכנסה.";
+"error.import.readFailed" = "לא ניתן לקרוא את סיכום ההכנסה המשותף.";
+"error.scan.failed" = "לא ניתן לקרוא את טקסט הקבלה.";
+
+"chart.amount" = "סכום";
+"chart.category" = "קטגוריה";
