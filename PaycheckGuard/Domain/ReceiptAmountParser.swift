@@ -75,14 +75,14 @@ enum ReceiptAmountParser {
     static func normalizeDigits(_ text: String) -> String {
         var scalars = String.UnicodeScalarView()
         for scalar in text.unicodeScalars {
-            if let asciiValue = asciiEquivalent(for: scalar),
-               let ascii = UnicodeScalar(UInt8(asciiValue)) {
-                scalars.append(ascii)
+            if let asciiValue = asciiEquivalent(for: scalar) {
+                scalars.append(UnicodeScalar(UInt8(asciiValue)))
             } else {
                 scalars.append(scalar)
             }
         }
         return String(scalars)
+    
     }
 
     // MARK: - Internals
